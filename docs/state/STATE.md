@@ -1,10 +1,9 @@
 # State (keep under 40 lines)
 ## In progress
-M01-T01 Monorepo skeleton
-- done: confirmed task and clean initial worktree; added requested directories and root metadata files
-- done: verified directories, unchanged AGENTS.md/.gitignore, and ran git status
-- next: human runs task.py done
-- files: README.md, CHANGELOG.md, .env.example, apps/desktop/.gitkeep, services/backend/.gitkeep, packages/contracts/.gitkeep, docs/state/STATE.md
+M01-T02 Create the Tauri + React app
+- done: confirmed active task; inspected apps/desktop and found only .gitkeep
+- next: human runs the requested scaffold command from the repository root
+- files: apps/desktop/, docs/state/STATE.md
 ## Next step
 - M01-T02
 ## Open problems
