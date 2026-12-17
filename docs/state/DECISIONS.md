@@ -1,0 +1,14 @@
+# Decisions (do not re-decide these)
+- IDs: UUID v4 text, created on the client. Timestamps: UTC RFC 3339 text in SQLite, timestamptz in PostgreSQL.
+- Synced rows: id, version (0 until the server accepts), created_at, updated_at, deleted_at (soft delete).
+- Local rows also have owner (profile+account namespace); local-only mode uses one SQLite file, each server account gets its own file.
+- Rust DB: rusqlite (bundled, includes FTS5) + rusqlite_migration. Tokens: keyring crate.
+- React never runs SQL. React -> services/*.js -> invoke() -> Rust command -> service -> repository.
+- Every local write and its sync_outbox row share one transaction.
+- IPC errors: {code, message, field?}. API errors: {error: {code, message, field?, requestId}}.
+- Rich text: TipTap JSON in content; derived content_text for search.
+- Auto-save debounce: 700 ms; flush on note switch and window close.
+- Sync conflicts: never overwrite silently; keep both versions.
+- Monthly recurrence: if the day is missing, use the month's last day, keeping the original day for later months.
+- Recurring occurrence key: series_id + local due date (unique).
+- Weekly/daily recurrence keeps local wall-clock time across timezone changes.

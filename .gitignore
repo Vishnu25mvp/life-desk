@@ -1,0 +1,10 @@
+.env
+node_modules/
+dist/
+target/
+*.db
+*.db-wal
+*.db-shm
+*.log
+backups/
+services/backend/bin/
